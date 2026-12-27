@@ -71,7 +71,7 @@ This project analyses 18 months of e-commerce orders to answer four questions:
 ## 04 — Dashboard
 
 <div align="center">
-<img src="images/dashboard_overview.png" width="100%" alt="Monthly sales trend, customer segments, top products and categories"/>
+<img src="images/dashboard_overview.png" width="100%" alt="Sales dashboard: key numbers, monthly revenue, categories, countries, customer segments and order status"/>
 </div>
 
 Running the project also creates an interactive Plotly dashboard at `output/dashboard_master.html`.
