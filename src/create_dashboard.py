@@ -9,14 +9,15 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 import plotly.graph_objects as go
+from plotly.offline import get_plotlyjs
 from matplotlib.patches import FancyBboxPatch
 
 from build_report import ROOT, load, metrics
 
-BG, CARD, GRID = "#0b1120", "#131c31", "#24304a"
-TEXT, MUTED = "#f8fafc", "#94a3b8"
-BLUE, TEAL = "#3b82f6", "#2dd4bf"
-TITLE = "E-Commerce Sales Dashboard"
+BG, CARD, GRID = "#f6eee3", "#fffaf3", "#d9c8ba"
+TEXT, MUTED = "#38263b", "#796762"
+BLUE, TEAL = "#a44663", "#c46c40"
+TITLE = "Commerce performance & customer intelligence"
 
 
 def money(value):
@@ -73,7 +74,7 @@ def save_png(period, kpis, monthly, bars):
 
     def card(x, y, w, h):
         fig.patches.append(FancyBboxPatch(
-            (x, y), w, h, boxstyle="round,pad=0,rounding_size=0.008",
+            (x, y), w, h, boxstyle="round,pad=0,rounding_size=0.003",
             transform=fig.transFigure, facecolor=CARD, edgecolor=GRID, zorder=-1))
 
     def axes(x, y, w, h):
@@ -83,14 +84,14 @@ def save_png(period, kpis, monthly, bars):
             spine.set_visible(False)
         return ax
 
-    fig.text(0.03, 0.958, TITLE, fontsize=28, fontweight="bold")
+    fig.text(0.03, 0.958, TITLE, fontsize=27, fontweight="bold", fontfamily="DejaVu Serif")
     fig.text(0.03, 0.933, period, fontsize=12, color=MUTED)
 
     for i, (label, value, note) in enumerate(kpis):
         x = 0.03 + i * 0.2385
         card(x, 0.815, 0.2245, 0.095)
         fig.text(x + 0.015, 0.885, label, fontsize=12, color=MUTED)
-        fig.text(x + 0.015, 0.845, value, fontsize=26, fontweight="bold")
+        fig.text(x + 0.015, 0.845, value, fontsize=26, color=BLUE if i == 0 else TEXT, fontweight="bold")
         fig.text(x + 0.015, 0.825, note, fontsize=10, color=MUTED)
 
     card(0.03, 0.555, 0.94, 0.24)
@@ -111,18 +112,23 @@ def save_png(period, kpis, monthly, bars):
     for (left, bottom), (title, data, fmt, colour) in zip(spots, bars):
         card(left, bottom, 0.463, 0.25)
         fig.text(left + 0.015, bottom + 0.222, title, fontsize=14, fontweight="bold")
-        ax = axes(left + 0.125, bottom + 0.012, 0.29, 0.195)
+        ax = axes(left + 0.137, bottom + 0.012, 0.27, 0.195)
         ax.barh(range(len(data)), data.values, color=colour, height=0.62)
         ax.set_yticks(range(len(data)), data.index)
         ax.invert_yaxis()
         ax.set_xticks([])
-        ax.set_xlim(0, data.max())
+        ax.set_xlim(0, data.max() * 1.24)
         for i, value in enumerate(data.values):
             ax.annotate(fmt(value), (value, i), xytext=(6, 0), textcoords="offset points",
                         va="center", fontsize=11)
 
     path = ROOT / "images" / "dashboard_overview.png"
-    fig.savefig(path, dpi=150, facecolor=BG)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, dpi=120, facecolor=BG)
+    from PIL import Image
+    with Image.open(path) as im:
+        rgb = im.convert("RGB")
+    rgb.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(path, optimize=True)
     plt.close(fig)
     return path
 
@@ -146,7 +152,7 @@ def save_html(period, kpis, monthly, bars):
         for label, value, note in kpis)
     trend = go.Scatter(
         x=list(monthly.index), y=list(monthly.values), mode="lines+markers",
-        line=dict(color=BLUE, width=3), fill="tozeroy", fillcolor="rgba(59,130,246,0.15)",
+        line=dict(color=BLUE, width=3), fill="tozeroy", fillcolor="rgba(164,70,99,0.15)",
         hovertemplate="%{x}: $%{y:,.0f}<extra></extra>")
     panels = panel("Monthly revenue (full months)", chart(
         trend, 300, xaxis=dict(showgrid=False),
@@ -167,18 +173,19 @@ def save_html(period, kpis, monthly, bars):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{TITLE}</title>
-<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script>{get_plotlyjs()}</script>
 <style>
-body {{ margin:0; padding:24px; background:{BG}; color:{TEXT}; font-family:'Segoe UI',Arial,sans-serif; }}
+body {{ margin:0; padding:24px; background:{BG}; color:{TEXT}; font-family:Arial,sans-serif; }}
 main {{ max-width:1200px; margin:auto; }}
-h1 {{ margin:0 0 4px; }} h2 {{ margin:0 0 8px; font-size:16px; }}
+h1 {{ margin:0 0 4px; font-family:Georgia,serif; font-size:36px; }} h2 {{ margin:0 0 8px; font-size:16px; }}
 p, span {{ color:{MUTED}; }} span {{ display:block; font-size:13px; }}
 .kpis, .grid {{ display:grid; gap:16px; margin-top:16px; }}
 .kpis {{ grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }}
 .grid {{ grid-template-columns:repeat(2,minmax(0,1fr)); }}
-.card {{ background:{CARD}; border:1px solid {GRID}; border-radius:12px; padding:16px; }}
+.card {{ background:{CARD}; border:1px solid {GRID}; border-radius:4px; padding:18px; }}
 .wide {{ grid-column:1/-1; }}
-strong {{ display:block; font-size:30px; margin:6px 0; }}
+strong {{ display:block; font-size:30px; margin:6px 0; color:{BLUE}; }}
+.kpis .card {{ border-top:4px solid {TEAL}; }}
 @media (max-width:760px) {{ .grid {{ grid-template-columns:minmax(0,1fr); }} body {{ padding:12px; }} }}
 </style>
 </head>
@@ -206,3 +213,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

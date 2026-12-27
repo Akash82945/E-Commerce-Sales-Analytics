@@ -1,13 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="E-Commerce Sales Analytics">
-  <rect width="1200" height="300" rx="18" fill="#0b1120"/>
-  <rect x="60" y="66" width="70" height="6" rx="3" fill="#2dd4bf"/>
-  <text x="60" y="135" font-family="Segoe UI, Arial, sans-serif" font-size="52" font-weight="700" fill="#f8fafc">E-Commerce Sales Analytics</text>
-  <text x="60" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#94a3b8">Sales, customers and products in Python and SQL</text>
-  <text x="60" y="236" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#2dd4bf">Synthetic practice data</text>
-  <g fill="#2563eb">
-    <rect x="900" y="180" width="38" height="60" rx="4"/>
-    <rect x="952" y="140" width="38" height="100" rx="4"/>
-    <rect x="1004" y="160" width="38" height="80" rx="4"/>
-    <rect x="1056" y="95" width="38" height="145" rx="4" fill="#2dd4bf"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" role="img" aria-label="Commerce performance and customer intelligence">
+<rect width="1200" height="280" rx="9" fill="#f6eee3"/><rect width="17" height="280" fill="#a44663"/>
+<text x="58" y="61" font-family="Arial,sans-serif" font-size="16" fill="#a44663" font-weight="700" letter-spacing="3">RETAIL ANALYTICS</text>
+<text x="54" y="120" font-family="Georgia,serif" font-size="46" font-weight="700" fill="#38263b">E-Commerce Sales Analytics</text>
+<text x="58" y="164" font-family="Arial,sans-serif" font-size="23" fill="#796762">Customer intelligence · sales performance · product mix</text>
+<path d="M58 189H762" stroke="#d9c8ba"/><text x="58" y="226" font-family="Arial,sans-serif" font-size="18" fill="#a44663">Python / SQL / Plotly · Synthetic practice data</text>
+<g transform="translate(880 40)"><rect width="270" height="200" fill="#fffaf3" stroke="#d9c8ba"/><text x="20" y="35" font-family="Arial" font-size="13" font-weight="700" fill="#796762">ORDER COMPOSITION</text><circle cx="80" cy="117" r="48" stroke="#e2d5c9" stroke-width="15" fill="none"/><circle cx="80" cy="117" r="48" stroke="#a44663" stroke-width="15" stroke-dasharray="227.4 301.59" transform="rotate(-90 80 117)" fill="none"/><text x="80" y="123" text-anchor="middle" font-family="Arial" font-weight="700" font-size="20" fill="#38263b">75.4%</text><text x="143" y="107" font-family="Arial" font-size="14" fill="#38263b">Completed</text><text x="143" y="127" font-family="Arial" font-size="14" fill="#38263b">or shipped</text><text x="143" y="149" font-family="Arial" font-size="11" fill="#796762">Practice orders</text></g></svg>

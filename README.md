@@ -70,6 +70,8 @@ This project analyses 18 months of e-commerce orders to answer four questions:
 <a name="dashboard"></a>
 ## 04 — Dashboard
 
+The dashboard uses a warm ivory, rose and terracotta retail reporting theme across the static preview and interactive Plotly report. The generated HTML includes its Plotly runtime for offline viewing.
+
 <div align="center">
 <img src="images/dashboard_overview.png" width="100%" alt="Sales dashboard: key numbers, monthly revenue, categories, countries, customer segments and order status"/>
 </div>
