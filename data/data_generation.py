@@ -2,6 +2,10 @@ import pandas as pd
 import numpy as np
 from datetime import datetime, timedelta
 import random
+import os
+
+# Write the CSV files next to this script
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 # Set random seed for reproducibility
 np.random.seed(42)

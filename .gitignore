@@ -14,3 +14,4 @@ venv/
 *.xlsx
 *.log
 .DS_Store
+output/
