@@ -1,115 +1,50 @@
-# E-Commerce Sales Analytics 📊
+# E-Commerce Sales Analytics
 
-> A comprehensive data analytics project analyzing e-commerce sales trends, customer behavior, and business insights using Python, SQL, and data visualization.
+Sales, customer and product analysis in Python and SQL on a **synthetic** e-commerce dataset generated for practice.
 
-## 📋 Project Overview
+![Sales overview](images/dashboard_overview.png)
 
-This project demonstrates real-world data analytics skills by analyzing e-commerce transactions, customer segments, and product performance. It includes data cleaning, exploratory data analysis, SQL queries, and actionable business insights.
+## Results
 
-## 🎯 Objectives
+1,000 orders, 500 customers, 50 products, January 2023 to July 2024. Revenue counts completed and shipped orders.
 
-- **Data Cleaning & Preprocessing**: Handle missing values, outliers, and data quality issues
-- **Exploratory Data Analysis**: Understand data distributions and relationships
-- **Customer Segmentation**: Identify high-value customers using RFM analysis
-- **Sales Trend Analysis**: Track revenue patterns and seasonal trends
-- **Business Insights**: Generate actionable recommendations
+| Metric | Value |
+|---|---|
+| Revenue | $1,775,989 |
+| Average order value | $2,355 |
+| Orders completed or shipped | 75.4% |
+| Revenue from the top 20% of buyers | 45.5% |
+| Top category | Clothing ($337,742) |
 
-## 📊 Dataset
+Full tables are in the [analysis report](reports/analysis_report.md). Because the data is random, these figures show the method and are not business findings.
 
-- **Customers**: 500 records
-- **Orders**: 1000 records  
-- **Products**: 50 records
-- **Date Range**: 2023-01-01 to 2024-06-30
-- **Total Revenue**: $450,000
+## What it covers
 
-## 🛠️ Tech Stack
+- Synthetic data generation with a fixed seed
+- Customer segmentation using recency, frequency and spend (RFM)
+- Sales trend, product, category and country analysis
+- Interactive Plotly dashboard and static Matplotlib charts
+- [SQL queries](sql_queries/)
 
-- Python (Pandas, NumPy, Scikit-learn)
-- SQL (MySQL/PostgreSQL)
-- Jupyter Notebook
-- Matplotlib, Seaborn, Plotly
-
-## 📁 Project Structure
-
-```
-E-Commerce-Sales-Analytics/
-├── README.md
-├── requirements.txt
-├── data/
-│   ├── customers.csv
-│   ├── orders.csv
-│   ├── products.csv
-│   └── data_generation.py
-├── notebooks/
-│   ├── 01_data_cleaning.ipynb
-│   ├── 02_eda.ipynb
-│   ├── 03_customer_segmentation.ipynb
-│   └── 04_insights.ipynb
-├── sql_queries/
-│   ├── analysis_queries.sql
-│   └── advanced_queries.sql
-└── reports/
-    └── analysis_report.md
-```
-
-## 🚀 Getting Started
+## Run it
 
 ```bash
-# Install dependencies
+git clone https://github.com/Akash82945/E-Commerce-Sales-Analytics.git
+cd E-Commerce-Sales-Analytics
 pip install -r requirements.txt
-
-# Generate data
 python data/data_generation.py
-
-# Start Jupyter
-jupyter notebook
+python src/build_report.py
+python src/create_dashboard.py
 ```
 
-## 💡 Key Insights
+Then open `output/dashboard_master.html` in a browser.
 
-1. **Pareto Principle**: Top 20% customers = 80% revenue
-2. **Seasonality**: Q4 peak with 35% annual revenue
-3. **Product Performance**: Electronics & Mobile = 45% revenue
-4. **Fulfillment Gap**: 60% completion rate (improvement opportunity)
-5. **Geographic**: USA + UK = 55% of customers
+## Project structure
 
-## 📈 Recommendations
-
-- Implement VIP loyalty program
-- Fix order fulfillment process
-- Plan seasonal campaigns
-- Expand to new geographic markets
-- Improve product bundling strategy
-
-## 🎯 Skills Demonstrated
-
-✅ Data cleaning & preprocessing  
-✅ Exploratory data analysis  
-✅ Customer segmentation (RFM)  
-✅ SQL analytics queries  
-✅ Data visualization  
-✅ Business insights & recommendations  
-✅ Python programming  
-✅ Statistical analysis  
-
-## 📊 Expected Impact
-
-| Metric | Current | Target (12mo) |
-|--------|---------|---------------|
-| Revenue | $450K | $675K (+50%) |
-| AOV | $450 | $520 (+15%) |
-| Retention | 65% | 80% |
-| Fulfillment | 60% | 90% |
-
-## 📝 License
-
-MIT License - feel free to use for learning purposes.
-
-## 👨‍💻 Author
-
-Akash - Data Analytics Portfolio  
-Date: 2024-06-28
-
----
-
-**Happy Analyzing!** 📊✨
+```text
+data/          data_generation.py and the CSV files it creates
+src/           loading, analysis, report and dashboard scripts
+sql_queries/   analysis queries
+reports/       analysis_report.md
+images/        overview chart
+```

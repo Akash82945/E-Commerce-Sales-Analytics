@@ -6,6 +6,8 @@ import plotly.graph_objects as go
 import plotly.express as px
 from plotly.subplots import make_subplots
 import warnings
+from pathlib import Path
+from build_report import ROOT, metrics
 warnings.filterwarnings('ignore')
 
 # Set style
@@ -16,11 +18,18 @@ print("\n" + "="*60)
 print("📊 Generating E-Commerce Analytics Dashboard")
 print("="*60)
 
+# Inputs are read from data/, outputs are written to output/
+DATA = ROOT / 'data'
+OUTPUT = ROOT / 'output'
+OUTPUT.mkdir(exist_ok=True)
+import os
+os.chdir(OUTPUT)
+
 # Load data
 print("\n📁 Loading data...")
-customers_df = pd.read_csv('../data/customers.csv')
-orders_df = pd.read_csv('../data/orders.csv')
-products_df = pd.read_csv('../data/products.csv')
+customers_df = pd.read_csv(DATA / 'customers.csv')
+orders_df = pd.read_csv(DATA / 'orders.csv')
+products_df = pd.read_csv(DATA / 'products.csv')
 
 # Convert dates
 customers_df['signup_date'] = pd.to_datetime(customers_df['signup_date'])
@@ -215,8 +224,8 @@ fig_geo = go.Figure(data=[
         marker=dict(color=geo_data['revenue'], colorscale='Blues'),
         text=[f'${v:,.0f}' for v in geo_data['revenue']],
         textposition='auto',
-        hovertemplate='<b>%{x}</b><br>Revenue: $%{y:,.2f}<br>Customers: ' + 
-                      [str(c) for c in geo_data['customers']] + '<extra></extra>'
+        customdata=geo_data['customers'],
+        hovertemplate='<b>%{x}</b><br>Revenue: $%{y:,.2f}<br>Customers: %{customdata}<extra></extra>'
     )
 ])
 
@@ -246,7 +255,7 @@ fig.suptitle('E-Commerce Sales Analytics Dashboard - Static View', fontsize=16, 
 ax1 = axes[0, 0]
 ax1.plot(sales_trend['month'], sales_trend['total_revenue'], marker='o', linewidth=2, markersize=8, color='#1f77b4')
 ax1.fill_between(range(len(sales_trend)), sales_trend['total_revenue'], alpha=0.3, color='#1f77b4')
-ax1.set_title('📊 Monthly Sales Trend', fontweight='bold')
+ax1.set_title('Monthly Sales Trend (July 2024 is partial)', fontweight='bold')
 ax1.set_xlabel('Month')
 ax1.set_ylabel('Revenue ($)')
 ax1.tick_params(axis='x', rotation=45)
@@ -256,15 +265,15 @@ ax1.grid(True, alpha=0.3)
 ax2 = axes[0, 1]
 colors = ['#2ecc71', '#3498db', '#f39c12', '#e74c3c', '#95a5a6']
 ax2.pie(segment_summary.values, labels=segment_summary.index, autopct='%1.1f%%', colors=colors, startangle=90)
-ax2.set_title('👥 Customer Segments', fontweight='bold')
+ax2.set_title('Customer Segments', fontweight='bold')
 
 # Subplot 3: Top Products
 ax3 = axes[1, 0]
 top_10 = top_products['revenue'].head(10)
 ax3.barh(range(len(top_10)), top_10.values, color='#2ecc71')
 ax3.set_yticks(range(len(top_10)))
-ax3.set_yticklabels([name[:20] for name in top_10.index.get_level_values('product_name')])
-ax3.set_title('🎯 Top 10 Products', fontweight='bold')
+ax3.set_yticklabels([name for name in top_10.index.get_level_values('product_name')])
+ax3.set_title('Top 10 Products', fontweight='bold')
 ax3.set_xlabel('Revenue ($)')
 ax3.invert_yaxis()
 ax3.grid(True, axis='x', alpha=0.3)
@@ -272,7 +281,7 @@ ax3.grid(True, axis='x', alpha=0.3)
 # Subplot 4: Categories
 ax4 = axes[1, 1]
 ax4.bar(category_performance.index, category_performance['revenue'], color='#3498db')
-ax4.set_title('📊 Product Categories', fontweight='bold')
+ax4.set_title('Product Categories', fontweight='bold')
 ax4.set_xlabel('Category')
 ax4.set_ylabel('Revenue ($)')
 ax4.tick_params(axis='x', rotation=45)
@@ -314,6 +323,8 @@ plt.close()
 # ===================================================================
 print("\n📊 Creating Master Dashboard HTML...")
 
+m = metrics()
+top_two = m["category"].head(2)
 html_content = """
 <!DOCTYPE html>
 <html lang="en">
@@ -447,7 +458,7 @@ html_content = """
         <div class="metrics">
             <div class="metric-card">
                 <h3>Total Revenue</h3>
-                <div class="value">$450K</div>
+                <div class="value">__REVENUE__</div>
             </div>
             <div class="metric-card">
                 <h3>Total Orders</h3>
@@ -459,15 +470,15 @@ html_content = """
             </div>
             <div class="metric-card">
                 <h3>Avg Order Value</h3>
-                <div class="value">$450</div>
+                <div class="value">__AOV__</div>
             </div>
             <div class="metric-card">
                 <h3>Completion Rate</h3>
-                <div class="value">60%</div>
+                <div class="value">__DONE__</div>
             </div>
             <div class="metric-card">
-                <h3>Top Customers</h3>
-                <div class="value">80%</div>
+                <h3>Revenue from Top 20% Buyers</h3>
+                <div class="value">__TOP20__</div>
             </div>
         </div>
 
@@ -497,17 +508,12 @@ html_content = """
         <div class="insights">
             <h2>🎯 Key Insights</h2>
             <ul>
-                <li><strong>Pareto Principle:</strong> Top 20% of customers generate 80% of revenue</li>
-                <li><strong>Seasonality:</strong> Q4 accounts for 35% of annual revenue</li>
-                <li><strong>Fulfillment Gap:</strong> 60% completion rate (opportunity: +$67.5K)</li>
-                <li><strong>Product Leaders:</strong> Electronics & Mobile Accessories = 45% revenue</li>
-                <li><strong>Geographic Concentration:</strong> USA + UK = 55% of customers</li>
-                <li><strong>Growth Opportunity:</strong> +50% revenue potential in 12 months</li>
+__INSIGHTS__
             </ul>
         </div>
 
         <div class="footer">
-            <p>📊 E-Commerce Sales Analytics Dashboard | Generated: 2024-06-28</p>
+            <p>📊 E-Commerce Sales Analytics Dashboard | Synthetic practice data</p>
             <p>Data: 1000 orders, 500 customers, 50 products | Analysis: RFM, Geographic, Product Performance</p>
         </div>
     </div>
@@ -515,7 +521,22 @@ html_content = """
 </html>
 """
 
-with open('dashboard_master.html', 'w') as f:
+insights = [
+    f"Top 20% of buyers generate {m['top20']:.0%} of revenue",
+    f"{m['fulfilled']:.0%} of orders are completed or shipped",
+    f"{' and '.join(top_two.index)} are the top categories, {top_two.sum() / m['revenue']:.0%} of revenue",
+    f"{m['country'].index[0]} is the top country by revenue",
+]
+for key, value in {
+    "__REVENUE__": f"${m['revenue'] / 1e6:.2f}M",
+    "__AOV__": f"${m['aov']:,.0f}",
+    "__DONE__": f"{m['fulfilled']:.0%}",
+    "__TOP20__": f"{m['top20']:.0%}",
+    "__INSIGHTS__": "\n".join(f"                <li>{line}</li>" for line in insights),
+}.items():
+    html_content = html_content.replace(key, value)
+
+with open('dashboard_master.html', 'w', encoding='utf-8') as f:
     f.write(html_content)
 
 print("✓ Saved: dashboard_master.html")
